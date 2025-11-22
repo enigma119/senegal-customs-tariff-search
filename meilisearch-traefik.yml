@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  meilisearch:
+    image: getmeili/meilisearch:latest
+    environment:
+      MEILI_ENV: 'production'
+      MEILI_MASTER_KEY: ''
+    volumes:
+      - /mnt/data/meilisearch:/meili_data
+    networks:
+      - traefik-public
+    deploy:
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.meilisearch.rule=Host(`meilisearch-staging.xxxx.com`)"
+        - "traefik.http.routers.meilisearch.entrypoints=websecure"
+        - "traefik.http.routers.meilisearch.tls=true"
+        - "traefik.http.services.meilisearch.loadbalancer.server.port=7700"
+        - "traefik.http.routers.meilisearch.tls.certresolver=leresolver"
+
+networks:
+  traefik-public:
+    external: true
+    

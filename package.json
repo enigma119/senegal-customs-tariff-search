@@ -1,0 +1,23 @@
+{
+  "name": "tec-senegal-meilisearch",
+  "version": "1.0.0",
+  "description": "Tarif Extérieur Commun (TEC) du Sénégal - Meilisearch",
+  "main": "import_data.js",
+  "scripts": {
+    "import": "node import_data.js"
+  },
+  "keywords": [
+    "meilisearch",
+    "tarif",
+    "douane",
+    "senegal",
+    "tec",
+    "cedeao"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "meilisearch": "^0.38.0"
+  }
+}
+
